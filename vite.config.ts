@@ -8,16 +8,17 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'Card Counter',
-        short_name: 'Counter',
-        description: 'Score counter for card games',
-        theme_color: '#1a1a2e',
-        background_color: '#1a1a2e',
+        name: 'Doppelkopf',
+        short_name: 'Doppelkopf',
+        description: 'Punktezähler für die Doppelkopf-Runde',
+        theme_color: '#F5F2EB',
+        background_color: '#F5F2EB',
         display: 'standalone',
         orientation: 'portrait',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
     }),
