@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useGameState, gameId } from './useGameState'
+import { useGameState } from './useGameState'
+import TableSheet from './TableSheet'
 import RoundForm from './RoundForm'
 import GameTable from './GameTable'
 import PlayerSetup from './PlayerSetup'
@@ -7,8 +8,25 @@ import StatsModal from './StatsModal'
 import styles from './DoppelkopfGame.module.css'
 
 export default function DoppelkopfGame() {
-  const { state, synced, setPlayerName, startGame, addRound, removeLastRound, reset } = useGameState()
-  const [showId, setShowId] = useState(false)
+  const { state, status, table, setPlayerName, startGame, addRound, removeLastRound, reset, openTable, joinTable, leaveTable } = useGameState()
+  const [showTable, setShowTable] = useState(false)
+
+  const liveBtn = (
+    <button className={styles.gameIdBtn} onClick={() => setShowTable(true)} title="Live-Tisch">
+      <span style={{ color: status === 'live' ? 'var(--green)' : status === 'offline' ? 'var(--red)' : undefined }}>●</span>{' '}
+      {table ?? 'Live'}
+    </button>
+  )
+  const sheet = showTable && (
+    <TableSheet
+      code={table}
+      status={status}
+      onOpen={openTable}
+      onJoin={code => { joinTable(code) }}
+      onLeave={leaveTable}
+      onClose={() => setShowTable(false)}
+    />
+  )
   const [showStats, setShowStats] = useState(false)
 
   const isBockRound = state.bockRoundsRemaining > 0
@@ -19,10 +37,9 @@ export default function DoppelkopfGame() {
       <div className={styles.app}>
         <header className={styles.header}>
           <h1>Doppelkopf</h1>
-          <button className={styles.gameIdBtn} onClick={() => setShowId(v => !v)} title="Game ID">
-            {synced ? '●' : '○'} {showId ? gameId : '···'}
-          </button>
+          {liveBtn}
         </header>
+        {sheet}
         <main className={styles.setupMain}>
           <PlayerSetup
             players={state.players}
@@ -40,13 +57,11 @@ export default function DoppelkopfGame() {
       <header className={styles.header}>
         <h1>Doppelkopf</h1>
         <div className={styles.headerRight}>
-          <button className={styles.gameIdBtn} onClick={() => setShowId(v => !v)} title="Game ID">
-            {synced ? '●' : '○'} {showId ? gameId : '···'}
-          </button>
+          {liveBtn}
           <button className={styles.headerBtn} onClick={() => setShowStats(true)}>Stats</button>
           <button
             className={styles.headerBtn}
-            onClick={() => { if (confirm('Start a new game?')) reset() }}
+            onClick={() => { if (confirm('Neues Spiel starten? Das aktuelle wird archiviert.')) reset() }}
           >New Game</button>
         </div>
       </header>
@@ -74,6 +89,7 @@ export default function DoppelkopfGame() {
         />
       </div>
 
+      {sheet}
       {showStats && (
         <StatsModal
           players={state.players}

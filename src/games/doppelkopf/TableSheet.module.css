@@ -1,0 +1,24 @@
+.backdrop { position: fixed; inset: 0; background: rgba(26,23,20,0.45); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
+.sheet {
+  width: 100%; max-width: 520px; max-height: 92dvh; overflow-y: auto;
+  background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 1.1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 0.75rem;
+}
+.head { display: flex; align-items: center; justify-content: space-between; }
+.head h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; }
+.close { background: none; border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 0.3rem 0.65rem; color: var(--ink-2); font-size: 0.8rem; }
+.status { font-size: 0.8rem; font-weight: 600; color: var(--ink-3); }
+.status[data-status='live'] { color: var(--green); }
+.status[data-status='offline'] { color: var(--red); }
+.text { font-size: 0.88rem; color: var(--ink-2); line-height: 1.45; }
+.code { font-family: 'Courier New', monospace; font-size: 2.6rem; font-weight: 700; letter-spacing: 0.3em; text-align: center; padding: 0.4rem 0; color: var(--ink); }
+.primary { background: var(--green); color: #fff; border: none; border-radius: var(--radius); padding: 0.9rem; font-size: 1rem; font-weight: 600; }
+.secondary { background: var(--surface-warm); color: var(--ink); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 0.75rem; font-size: 0.9rem; font-weight: 500; }
+.secondary:disabled { opacity: 0.45; }
+.join { display: flex; gap: 0.5rem; }
+.join input { flex: 1; min-width: 0; font-family: 'Courier New', monospace; font-size: 1.3rem; letter-spacing: 0.25em; text-align: center; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 0.6rem; background: var(--bg); color: var(--ink); }
+.backup { border-top: 1px solid var(--border); padding-top: 0.9rem; margin-top: 0.3rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.backup h3 { font-size: 0.95rem; }
+.row { display: flex; gap: 0.5rem; }
+.row > button { flex: 1; }
